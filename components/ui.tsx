@@ -77,7 +77,7 @@ export const MultiSelectCard: React.FC<MultiSelectCardProps> = ({
   </TouchableOpacity>
 );
 
-// ─── ProgressBar ───────────────────────────────────────────────────────────────
+// ─── ProgressBar ────
 interface ProgressBarProps {
   current: number;
   total: number;
@@ -97,7 +97,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({ current, total }) => {
   );
 };
 
-// ─── StepDots ─────────────────────────────────────────────────────────────────
+// ─── StepDots ────
 interface StepDotsProps {
   current: number;
   total: number;
@@ -118,7 +118,7 @@ export const StepDots: React.FC<StepDotsProps> = ({ current, total }) => (
   </View>
 );
 
-// ─── NavButtons ───────────────────────────────────────────────────────────────
+// ─── NavButtons ────
 interface NavButtonsProps {
   onNext: () => void;
   onBack?: () => void;
@@ -157,7 +157,7 @@ export const NavButtons: React.FC<NavButtonsProps> = ({
   </View>
 );
 
-// ─── SectionTitle ─────────────────────────────────────────────────────────────
+// ─── SectionTitle ───
 interface SectionTitleProps {
   title: string;
   subtitle?: string;
@@ -176,7 +176,7 @@ export const SectionTitle: React.FC<SectionTitleProps> = ({ title, subtitle, bad
   </View>
 );
 
-// ─── ErrorBanner ──────────────────────────────────────────────────────────────
+// ─── ErrorBanner ───
 interface ErrorBannerProps {
   message: string;
   onRetry?: () => void;
@@ -201,7 +201,6 @@ export const ErrorBanner: React.FC<ErrorBannerProps> = ({ message, onRetry, onDi
   </View>
 );
 
-// ─── Styles ───────────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
   // OptionCard
   optionCard: {

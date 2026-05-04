@@ -1,14 +1,15 @@
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import {
-  View,
   ScrollView,
+  StyleSheet,
   Text,
   TextInput,
-  StyleSheet,
+  View,
 } from 'react-native';
+import { COLORS } from '../../constants';
 import { useFlowStore } from '../../store/flowStore';
 import { MedicalCondition } from '../../types';
-import { COLORS } from '../../constants';
 import { MultiSelectCard, NavButtons, SectionTitle } from '../ui';
 
 const CONDITION_OPTIONS: { value: MedicalCondition; label: string; emoji: string }[] = [
@@ -26,7 +27,7 @@ interface Props {
 }
 
 export default function Step5Medical({ onNext, onBack }: Props) {
-  const { flowData, updateFlowData, isSaving, completeFlow } = useFlowStore();
+  const { flowData, updateFlowData, isSaving, completeFlow} = useFlowStore();
   const [error, setError] = useState('');
 
   const toggleCondition = (val: MedicalCondition) => {
@@ -56,8 +57,9 @@ export default function Step5Medical({ onNext, onBack }: Props) {
       setError('Please select at least one option (or "None").');
       return;
     }
-    await completeFlow();
-    onNext();
+    // await completeFlow();
+    router.replace('/summary');
+    // onNext();
   };
 
   return (
@@ -99,7 +101,7 @@ export default function Step5Medical({ onNext, onBack }: Props) {
       <NavButtons
         onNext={handleFinish}
         onBack={onBack}
-        nextLabel="Finish →"
+        nextLabel="Continue"
         nextDisabled={flowData.medicalConditions.length === 0}
         isSaving={isSaving}
       />

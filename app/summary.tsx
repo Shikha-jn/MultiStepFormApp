@@ -76,7 +76,7 @@ const SummaryRow: React.FC<SummaryRowProps> = ({ label, value, onEdit }) => (
 );
 
 export default function SummaryScreen() {
-  const { flowData, showConditionalStep, resetFlow } = useFlowStore();
+  const { flowData, showConditionalStep, resetFlow, completeFlow,updateFlowData, isSaving, } = useFlowStore();
 
   const handleEdit = (step: number) => {
     router.push(`/flow/${step}`);
@@ -84,7 +84,8 @@ export default function SummaryScreen() {
 
   const handleStartOver = async () => {
     debugger
-    await resetFlow();
+    // await resetFlow();
+    await completeFlow();
     router.replace('/');
   };
 
@@ -167,7 +168,7 @@ export default function SummaryScreen() {
 
         {/* CTA */}
         <TouchableOpacity style={styles.startOverBtn} onPress={handleStartOver}>
-          <Text style={styles.startOverText}>Start Over</Text>
+          <Text style={styles.startOverText}>Save</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
