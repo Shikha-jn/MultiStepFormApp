@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.borderLight,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10
+    marginBottom: 32
   },
   backBtnText: {
     fontSize: 15,
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 10
+    marginBottom: 32
   },
   nextBtnDisabled: {
     opacity: 0.4,

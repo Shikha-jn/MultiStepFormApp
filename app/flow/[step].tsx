@@ -1,9 +1,9 @@
+import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { useLocalSearchParams, router } from 'expo-router';
-import { useFlowStore } from '../../store/flowStore';
+import { StyleSheet, View } from 'react-native';
+import { ErrorBanner, ProgressBar, StepDots } from '../../components/ui';
 import { COLORS } from '../../constants';
-import { ProgressBar, StepDots, ErrorBanner } from '../../components/ui';
+import { useFlowStore } from '../../store/flowStore';
 
 import Step1Age from '../../components/steps/Step1Age';
 import Step2Goal from '../../components/steps/Step2Goal';
